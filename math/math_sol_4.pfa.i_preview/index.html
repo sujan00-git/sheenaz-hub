@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math SOL 4.PFA.1 Review — Patterns, Rules & Function Machines</title>
+<style>
+  :root {
+    --bg: #fdfcf7;
+    --ink: #2b2d42;
+    --muted: #6c7281;
+    --accent: #ff4d94;
+    --accent-2: #4dc3ff;
+    --accent-3: #ffb347;
+    --accent-4: #7ad67a;
+    --accent-5: #b084ff;
+    --accent-6: #ff6f6f;
+    --card: #ffffff;
+    --border: #e3e1d7;
+    --cell: #fffdf3;
+    --cell-border: #333;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 12px 16px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; margin-bottom: 10px;
+    background: var(--card); border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .topbar h1 {
+    margin: 0; font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .topbar .spacer { flex: 1; }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; border: none;
+    font: inherit; font-weight: bold; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255,77,148,0.35);
+  }
+  .btn.secondary { background: var(--accent-2); box-shadow: 0 2px 6px rgba(77,195,255,0.35); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--border); box-shadow: none; }
+  .btn.small { padding: 5px 10px; font-size: 0.85rem; }
+  .btn + .btn { margin-left: 4px; }
+  .btn:hover { filter: brightness(1.06); }
+
+  .reference {
+    background: var(--card); border-radius: 14px; padding: 10px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08); margin-bottom: 14px;
+  }
+  .reference details { text-align: left; }
+  .reference summary {
+    cursor: pointer; font-weight: bold; color: var(--accent);
+    padding: 4px 6px; list-style: none;
+  }
+  .reference summary::-webkit-details-marker { display: none; }
+  .reference summary::before { content: "📄 "; }
+  .reference .scans {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px; margin-top: 10px;
+  }
+  .reference img {
+    width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .section {
+    background: var(--card); border-radius: 14px; padding: 16px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    margin-bottom: 16px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1px; padding: 4px 12px;
+    border-radius: 999px; font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .section.s2 .section-tag { background: var(--accent-2); }
+  .section.s3 .section-tag { background: var(--accent-3); }
+  .section.s4 .section-tag { background: var(--accent-4); color: #0e3b1c; }
+  .section.s5 .section-tag { background: var(--accent-5); }
+  .section.s6 .section-tag { background: var(--accent-6); }
+
+  .section h2 {
+    margin: 0 0 12px; font-size: 1.15rem;
+  }
+
+  .grid-2 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .grid-3 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .problem {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fffdf3;
+  }
+  .problem .seq {
+    display: inline-block;
+    background: var(--ink); color: #fff;
+    font-family: 'Courier New', monospace;
+    padding: 6px 10px; border-radius: 6px;
+    font-size: 1.05rem; letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .problem .seq .blank {
+    display: inline-block; min-width: 1.5em;
+    text-align: center;
+    background: #fff; color: var(--ink);
+    border-radius: 4px; margin: 0 2px;
+    padding: 0 4px;
+  }
+  .problem .q {
+    margin: 6px 0 4px; font-size: 0.95rem;
+  }
+  .problem input[type=text] {
+    width: 100%; padding: 6px 8px;
+    border: 2px solid var(--accent-2); border-radius: 8px;
+    background: #fff;
+    font: inherit; font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+  }
+  .problem input[type=text]:focus { background: #fff4e0; }
+  .problem .row {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 6px;
+  }
+  .problem .row label {
+    min-width: 7em; font-size: 0.9rem; color: var(--muted);
+  }
+
+  .shapes {
+    font-size: 1.4rem;
+    background: #fff; border: 2px solid var(--ink);
+    padding: 8px 10px; border-radius: 8px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+
+  .fn-machine {
+    display: flex; align-items: center; gap: 6px;
+    justify-content: center;
+    margin: 8px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+  }
+  .fn-pipe {
+    background: var(--ink); color: #fff;
+    padding: 6px 10px; border-radius: 6px;
+    min-width: 2.2em; text-align: center;
+  }
+  .fn-box {
+    background: var(--accent-3); color: #2b2d42;
+    padding: 6px 10px; border-radius: 6px;
+    font-weight: bold;
+  }
+
+  table.io {
+    border-collapse: collapse;
+    margin: 6px 0;
+    width: 100%;
+    max-width: 320px;
+  }
+  table.io th, table.io td {
+    border: 2px solid var(--ink);
+    padding: 4px 8px;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  table.io th {
+    background: var(--ink); color: #fff;
+  }
+  table.io td.blank {
+    background: #fff4e0;
+  }
+  table.io input {
+    width: 100%; border: none; background: transparent;
+    font: inherit; text-align: center;
+    color: var(--ink);
+    outline: none;
+  }
+  table.io input:focus { background: #fff4e0; }
+
+  textarea.work {
+    width: 100%; min-height: 90px;
+    padding: 8px 10px;
+    border: 2px solid var(--accent-2); border-radius: 8px;
+    background: #f5fbff;
+    font-family: inherit; font-size: 0.95rem; line-height: 1.5;
+    color: var(--ink);
+    resize: vertical;
+  }
+  .field-label {
+    display: block; font-weight: bold; margin: 6px 0 4px;
+    color: var(--ink); font-size: 0.9rem;
+  }
+
+  .footer-actions {
+    margin-top: 16px; display: flex; justify-content: center; gap: 10px;
+    padding-top: 12px; border-top: 2px dashed var(--border);
+  }
+  .status { color: var(--muted); font-size: 0.9rem; margin-left: 8px; }
+</style>
+</head>
+<body data-sheet="math-sol-4-pfa-1-review">
+  <div class="topbar">
+    <a class="btn ghost small" href="../../index.html">🏠 Home</a>
+    <h1>Math SOL 4.PFA.1 Review</h1>
+    <span class="spacer"></span>
+    <button class="btn secondary small" id="saveBtn">💾 Save</button>
+    <button class="btn ghost small" id="clearBtn">🧽 Clear</button>
+    <button class="btn ghost small" id="printBtn">🖨 Print</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <section class="reference">
+    <details>
+      <summary>Show the original worksheet pages</summary>
+      <div class="scans">
+        <img src="1.jpeg" alt="Worksheet page 1 — number patterns & word problems">
+        <img src="3.jpeg" alt="Worksheet page 2 — tables & missing numbers">
+        <img src="2.jpeg" alt="Worksheet page 3 — shape patterns & function machines">
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 1: Number Patterns -->
+  <section class="section s1">
+    <span class="section-tag">Part 1 — Number Patterns</span>
+    <h2>Find the rule and the missing / next number.</h2>
+
+    <div class="grid-2">
+      <div class="problem">
+        <div class="seq">13, 19, 25, <span class="blank">?</span>, 37, 43</div>
+        <div class="q">What rule is the pattern following?</div>
+        <input type="text" name="p1-rule" placeholder="e.g. add 6">
+        <div class="q" style="margin-top:8px;">What number is missing?</div>
+        <input type="text" name="p1-ans" placeholder="missing number">
+      </div>
+
+      <div class="problem">
+        <div class="seq">71, 60, 49, <span class="blank">?</span>, 27</div>
+        <div class="q">What rule is the pattern following?</div>
+        <input type="text" name="p2-rule" placeholder="e.g. subtract 11">
+        <div class="q" style="margin-top:8px;">What number is missing?</div>
+        <input type="text" name="p2-ans" placeholder="missing number">
+      </div>
+
+      <div class="problem">
+        <div class="seq">1, 3, 9, 27, 81</div>
+        <div class="q">What rule is the pattern following?</div>
+        <input type="text" name="p3-rule" placeholder="e.g. multiply by 3">
+        <div class="q" style="margin-top:8px;">What will the next number be?</div>
+        <input type="text" name="p3-ans" placeholder="next number">
+      </div>
+
+      <div class="problem">
+        <div class="seq">4, 5, 7, 10, 14, 19</div>
+        <div class="q">What rule is the pattern following?</div>
+        <input type="text" name="p4-rule" placeholder="e.g. add 1 more each time">
+        <div class="q" style="margin-top:8px;">What will the next number be?</div>
+        <input type="text" name="p4-ans" placeholder="next number">
+      </div>
+
+      <div class="problem">
+        <div class="q"><b>Rule:</b> add 14. Continue the pattern.</div>
+        <div class="seq" style="margin-top:6px;">15, 29, <span class="blank">?</span>, <span class="blank">?</span>, <span class="blank">?</span></div>
+        <div class="row"><label>3rd:</label><input type="text" name="p5-a"></div>
+        <div class="row"><label>4th:</label><input type="text" name="p5-b"></div>
+        <div class="row"><label>5th:</label><input type="text" name="p5-c"></div>
+      </div>
+
+      <div class="problem">
+        <div class="q"><b>Rule:</b> multiply by 7. Continue the pattern.</div>
+        <div class="seq" style="margin-top:6px;">1, 7, <span class="blank">?</span>, <span class="blank">?</span>, <span class="blank">?</span></div>
+        <div class="row"><label>3rd:</label><input type="text" name="p6-a"></div>
+        <div class="row"><label>4th:</label><input type="text" name="p6-b"></div>
+        <div class="row"><label>5th:</label><input type="text" name="p6-c"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Word Problems -->
+  <section class="section s2">
+    <span class="section-tag">Part 2 — Word Problems</span>
+    <h2>Use what you know about patterns.</h2>
+
+    <div class="grid-2">
+      <div class="problem">
+        <div class="q"><b>Roller coaster.</b> One car holds 6 people, two cars hold 12, three cars hold 18.<br>How many family members can <b>5 cars</b> hold?</div>
+        <label class="field-label" for="w1-ans">Answer:</label>
+        <input id="w1-ans" type="text" name="w1-ans" placeholder="number of people">
+        <label class="field-label" for="w1-why">How did you figure it out?</label>
+        <textarea class="work" id="w1-why" name="w1-why" placeholder="Explain the rule and your work..."></textarea>
+      </div>
+
+      <div class="problem">
+        <div class="q"><b>Pet store fish.</b> Day 1: 14 fish sold. Day 2: 17 fish. Day 3: 20 fish.</div>
+        <label class="field-label" for="w2-next">How many fish will they sell the <b>next day</b> (Day 4)?</label>
+        <input id="w2-next" type="text" name="w2-next" placeholder="Day 4 fish">
+        <label class="field-label" for="w2-day8">How many fish will they sell on <b>Day 8</b>?</label>
+        <input id="w2-day8" type="text" name="w2-day8" placeholder="Day 8 fish">
+        <label class="field-label" for="w2-why">Explain your reasoning:</label>
+        <textarea class="work" id="w2-why" name="w2-why" placeholder="e.g. the pattern adds 3 each day..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Shape Patterns -->
+  <section class="section s3">
+    <span class="section-tag">Part 3 — Shape Patterns</span>
+    <h2>Describe how each pattern is growing.</h2>
+
+    <div class="grid-3">
+      <div class="problem">
+        <div class="q"><b>Plus-sign squares:</b> the shapes grow by adding squares to form a bigger plus sign each time.</div>
+        <label class="field-label" for="s1-grow">How is this pattern growing?</label>
+        <textarea class="work" id="s1-grow" name="s1-grow" placeholder="e.g. each shape adds 1 more square..."></textarea>
+        <label class="field-label" for="s1-next">What will the next shape look like? How many squares?</label>
+        <input id="s1-next" type="text" name="s1-next" placeholder="e.g. 10 squares">
+      </div>
+
+      <div class="problem">
+        <div class="q"><b>Square &amp; triangles:</b> □ △ □ △△ □ △△△ □ △△△△</div>
+        <label class="field-label" for="s2-grow">How is this pattern growing?</label>
+        <textarea class="work" id="s2-grow" name="s2-grow" placeholder="e.g. the number of triangles grows by 1 each group..."></textarea>
+        <label class="field-label" for="s2-next">Draw / describe the next 3 shapes:</label>
+        <textarea class="work" id="s2-next" name="s2-next" placeholder="e.g. square, triangle, triangle, triangle, triangle, triangle..."></textarea>
+      </div>
+
+      <div class="problem">
+        <div class="q"><b>Polygon sides:</b> △ (3), □ (4), pentagon (5), hexagon (6), heptagon (7), octagon (8)…</div>
+        <label class="field-label" for="s3-grow">How is this pattern growing?</label>
+        <textarea class="work" id="s3-grow" name="s3-grow" placeholder="e.g. each shape has one more side..."></textarea>
+        <label class="field-label" for="s3-11th">Describe the <b>11th</b> shape:</label>
+        <input id="s3-11th" type="text" name="s3-11th" placeholder="e.g. a 13-sided polygon">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Function Machines -->
+  <section class="section s4">
+    <span class="section-tag">Part 4 — Function Machines</span>
+    <h2>List a possible rule for each function machine.</h2>
+
+    <div class="grid-3">
+      <div class="problem">
+        <div class="fn-machine">
+          <span class="fn-pipe">IN 6</span>
+          <span class="fn-box">RULE?</span>
+          <span class="fn-pipe">OUT 14</span>
+        </div>
+        <label class="field-label" for="fm1-rule">Rule:</label>
+        <input id="fm1-rule" type="text" name="fm1-rule" placeholder="e.g. add 8, or multiply by...">
+      </div>
+
+      <div class="problem">
+        <div class="fn-machine">
+          <span class="fn-pipe">IN 17</span>
+          <span class="fn-box">RULE?</span>
+          <span class="fn-pipe">OUT 7</span>
+        </div>
+        <label class="field-label" for="fm2-rule">Rule:</label>
+        <input id="fm2-rule" type="text" name="fm2-rule" placeholder="e.g. subtract 10...">
+      </div>
+
+      <div class="problem">
+        <div class="fn-machine">
+          <span class="fn-pipe">IN 3</span>
+          <span class="fn-box">RULE?</span>
+          <span class="fn-pipe">OUT 24</span>
+        </div>
+        <label class="field-label" for="fm3-rule">Rule:</label>
+        <input id="fm3-rule" type="text" name="fm3-rule" placeholder="e.g. multiply by 8...">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Table Rules -->
+  <section class="section s5">
+    <span class="section-tag">Part 5 — What is the rule for each table?</span>
+    <h2>Find a rule that works for every IN → OUT pair.</h2>
+
+    <div class="grid-2">
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><th>OUT</th></tr>
+          <tr><td>4</td><td>16</td></tr>
+          <tr><td>7</td><td>19</td></tr>
+          <tr><td>11</td><td>23</td></tr>
+          <tr><td>15</td><td>27</td></tr>
+        </table>
+        <label class="field-label" for="t1-rule">Rule:</label>
+        <input id="t1-rule" type="text" name="t1-rule" placeholder="e.g. add 12">
+      </div>
+
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><th>OUT</th></tr>
+          <tr><td>2</td><td>8</td></tr>
+          <tr><td>3</td><td>12</td></tr>
+          <tr><td>7</td><td>28</td></tr>
+          <tr><td>12</td><td>48</td></tr>
+        </table>
+        <label class="field-label" for="t2-rule">Rule:</label>
+        <input id="t2-rule" type="text" name="t2-rule" placeholder="e.g. multiply by 4">
+      </div>
+
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><td>45</td><td>35</td><td>30</td><td>20</td></tr>
+          <tr><th>OUT</th><td>9</td><td>7</td><td>6</td><td>4</td></tr>
+        </table>
+        <label class="field-label" for="t3-rule">Rule:</label>
+        <input id="t3-rule" type="text" name="t3-rule" placeholder="e.g. divide by 5">
+      </div>
+
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><td>75</td><td>70</td><td>62</td><td>38</td></tr>
+          <tr><th>OUT</th><td>66</td><td>61</td><td>53</td><td>29</td></tr>
+        </table>
+        <label class="field-label" for="t4-rule">Rule:</label>
+        <input id="t4-rule" type="text" name="t4-rule" placeholder="e.g. subtract 9">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Missing Numbers in Tables -->
+  <section class="section s6">
+    <span class="section-tag">Part 6 — Find the missing numbers</span>
+    <h2>Use the rule to fill in the blanks.</h2>
+
+    <div class="grid-2">
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><th>OUT</th></tr>
+          <tr><td>136</td><td>119</td></tr>
+          <tr><td>125</td><td class="blank"><input type="text" name="m1-a"></td></tr>
+          <tr><td>120</td><td>103</td></tr>
+          <tr><td class="blank"><input type="text" name="m1-b"></td><td>101</td></tr>
+        </table>
+        <label class="field-label" for="m1-rule">Rule you used:</label>
+        <input id="m1-rule" type="text" name="m1-rule" placeholder="e.g. subtract 17">
+      </div>
+
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><th>OUT</th></tr>
+          <tr><td>2</td><td class="blank"><input type="text" name="m2-a"></td></tr>
+          <tr><td>5</td><td>45</td></tr>
+          <tr><td class="blank"><input type="text" name="m2-b"></td><td>72</td></tr>
+          <tr><td>11</td><td>99</td></tr>
+        </table>
+        <label class="field-label" for="m2-rule">Rule you used:</label>
+        <input id="m2-rule" type="text" name="m2-rule" placeholder="e.g. multiply by 9">
+      </div>
+
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><td>48</td><td>30</td><td>18</td><td>12</td></tr>
+          <tr><th>OUT</th><td>8</td><td>5</td><td class="blank"><input type="text" name="m3-a"></td><td>2</td></tr>
+        </table>
+        <label class="field-label" for="m3-rule">Rule you used:</label>
+        <input id="m3-rule" type="text" name="m3-rule" placeholder="e.g. divide by 6">
+      </div>
+
+      <div class="problem">
+        <table class="io">
+          <tr><th>IN</th><td>85</td><td>92</td><td>105</td><td class="blank"><input type="text" name="m4-c"></td></tr>
+          <tr><th>OUT</th><td>117</td><td class="blank"><input type="text" name="m4-a"></td><td>137</td><td>167</td></tr>
+        </table>
+        <label class="field-label" for="m4-rule">Rule you used:</label>
+        <input id="m4-rule" type="text" name="m4-rule" placeholder="e.g. add 32">
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <a class="btn ghost" href="../../index.html">🏠 Back to Home</a>
+  </div>
+
+<script>
+(function () {
+  const sheetId = document.body.dataset.sheet || 'default';
+  const storageKey = 'sheenaz-math-' + sheetId;
+
+  function fields() {
+    return document.querySelectorAll('input[type=text], input[type=number], textarea');
+  }
+
+  function save() {
+    const data = {};
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      data[key] = el.value;
+    });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      setStatus('Saved ✓');
+    } catch (e) {
+      setStatus('Could not save: ' + e.message);
+    }
+  }
+
+  function load() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(storageKey) || '{}'); }
+    catch { data = {}; }
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (data[key] !== undefined) el.value = data[key];
+    });
+  }
+
+  function clearAll() {
+    if (!confirm('Erase all your answers on this page?')) return;
+    localStorage.removeItem(storageKey);
+    fields().forEach(el => { el.value = ''; });
+    setStatus('Cleared.');
+  }
+
+  function setStatus(msg) {
+    const s = document.getElementById('status');
+    if (!s) return;
+    s.textContent = msg;
+    clearTimeout(setStatus._t);
+    setStatus._t = setTimeout(() => { s.textContent = ''; }, 2500);
+  }
+
+  let autosaveTimer;
+  document.addEventListener('input', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    load();
+    document.getElementById('saveBtn').addEventListener('click', save);
+    document.getElementById('clearBtn').addEventListener('click', clearAll);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  });
+})();
+</script>
+</body>
+</html>
