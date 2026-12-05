@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math HW 12/04 — Factors & Multiplication</title>
+<style>
+  :root {
+    --bg: #fdfcf7;
+    --ink: #2b2d42;
+    --muted: #6c7281;
+    --accent: #ff4d94;
+    --accent-2: #4dc3ff;
+    --accent-3: #ffb347;
+    --accent-4: #7ad67a;
+    --card: #ffffff;
+    --border: #e3e1d7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 12px 16px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; margin-bottom: 10px;
+    background: var(--card); border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .topbar h1 {
+    margin: 0; font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .topbar .spacer { flex: 1; }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; border: none;
+    font: inherit; font-weight: bold; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255,77,148,0.35);
+  }
+  .btn.secondary { background: var(--accent-2); box-shadow: 0 2px 6px rgba(77,195,255,0.35); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--border); box-shadow: none; }
+  .btn.small { padding: 5px 10px; font-size: 0.85rem; }
+  .btn + .btn { margin-left: 4px; }
+  .btn:hover { filter: brightness(1.06); }
+
+  .reference {
+    background: var(--card); border-radius: 14px; padding: 10px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08); margin-bottom: 14px;
+  }
+  .reference summary {
+    cursor: pointer; font-weight: bold; color: var(--accent);
+    padding: 4px 6px; list-style: none;
+  }
+  .reference summary::-webkit-details-marker { display: none; }
+  .reference summary::before { content: "📄 "; }
+  .reference .scans {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px; margin-top: 10px;
+  }
+  .reference img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); }
+
+  .section {
+    background: var(--card); border-radius: 14px; padding: 16px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    margin-bottom: 16px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1px; padding: 4px 12px;
+    border-radius: 999px; font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .section.s2 .section-tag { background: var(--accent-2); }
+  .section.s3 .section-tag { background: var(--accent-3); }
+  .section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+  .intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+
+  .ufo {
+    border: 2px solid var(--border); border-radius: 14px; padding: 12px;
+    background: #fffdf3;
+  }
+  .ufo .num {
+    display: inline-block;
+    background: var(--ink); color: #fff;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 1.5rem; padding: 4px 16px;
+    border-radius: 999px; margin-bottom: 10px;
+  }
+  .ufo .pair { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; justify-content: center; }
+  .ufo input[type=text] {
+    width: 3em; padding: 4px 6px; text-align: center;
+    border: 2px solid var(--accent-2); border-radius: 6px;
+    background: #fff; font: inherit; font-size: 1rem; color: var(--ink); outline: none;
+  }
+  .ufo input[type=text]:focus { background: #fff4e0; }
+  .ufo .times { font-weight: bold; font-size: 1.1rem; }
+
+  table.factor-tbl {
+    width: 100%; border-collapse: collapse;
+    margin-top: 6px;
+  }
+  table.factor-tbl th, table.factor-tbl td {
+    border: 2px solid var(--ink); padding: 8px 10px;
+    vertical-align: top; font-size: 0.95rem;
+  }
+  table.factor-tbl th { background: var(--ink); color: #fff; text-align: center; }
+  table.factor-tbl td.product { text-align: center; font-weight: bold; font-size: 1.2rem; background: #fffdf3; width: 70px; }
+  table.factor-tbl td.list { background: #fffdf3; width: 30%; font-family: 'Courier New', monospace; }
+  .inline-input {
+    width: 4em; padding: 2px 6px; margin: 0 2px;
+    border: 2px solid var(--accent-3); border-radius: 6px;
+    background: #fff; font: inherit; color: var(--ink); outline: none; text-align: center;
+  }
+  .inline-input.wide { width: 100%; }
+  .inline-input:focus { background: #fff4e0; }
+  .explain {
+    display: block; width: 100%; margin-top: 4px;
+    padding: 4px 8px; min-height: 48px;
+    border: 2px solid var(--accent-2); border-radius: 6px;
+    background: #f5fbff; font: inherit; font-size: 0.95rem; color: var(--ink);
+    outline: none; resize: vertical;
+  }
+
+  .prob {
+    border: 2px solid var(--border); border-radius: 10px;
+    padding: 10px; background: #fffdf3;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .prob .stack {
+    font-family: 'Courier New', monospace; font-size: 1.2rem;
+    text-align: right; line-height: 1.25;
+  }
+  .prob .stack .op { border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+  .prob .ans-box {
+    margin-top: 2px;
+  }
+  .prob .ans-box input {
+    width: 5em; padding: 4px 6px; text-align: right;
+    border: 2px solid var(--accent-2); border-radius: 6px;
+    background: #fff; font: inherit; font-size: 1.1rem; font-family: 'Courier New', monospace;
+    color: var(--ink); outline: none;
+  }
+  .prob .ans-box input:focus { background: #fff4e0; }
+
+  .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; padding-top: 12px; border-top: 2px dashed var(--border); }
+  .status { color: var(--muted); font-size: 0.9rem; margin-left: 8px; }
+</style>
+</head>
+<body data-sheet="math-hw-12042026">
+  <div class="topbar">
+    <a class="btn ghost small" href="../index.html">🏠 Math</a>
+    <h1>Math HW — 12/04</h1>
+    <span class="spacer"></span>
+    <button class="btn secondary small" id="saveBtn">💾 Save</button>
+    <button class="btn ghost small" id="clearBtn">🧽 Clear</button>
+    <button class="btn ghost small" id="printBtn">🖨 Print</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <section class="reference">
+    <details>
+      <summary>Show the original worksheets</summary>
+      <div class="scans">
+        <img src="1.jpeg" alt="Find the Factors worksheet">
+        <img src="2.jpeg" alt="Factor or Not worksheet">
+        <img src="4.jpeg" alt="Mammoth Multiplication Problems worksheet">
+      </div>
+    </details>
+  </section>
+
+  <!-- PART 1: Find the Factors -->
+  <section class="section s1">
+    <span class="section-tag">Part 1 — Find the Factors</span>
+    <h2>Find all factor pairs for the number on each spaceship.</h2>
+    <p class="intro">Factors are numbers you multiply together to get another number. Example: 1 × 8 = 8 and 2 × 4 = 8, so the factors of 8 are 1, 2, 4, and 8.</p>
+
+    <div class="grid-3">
+      <div class="ufo">
+        <div style="text-align:center;"><span class="num">25</span></div>
+        <div class="pair"><input type="text" name="u25-a1"><span class="times">×</span><input type="text" name="u25-b1"></div>
+        <div class="pair"><input type="text" name="u25-a2"><span class="times">×</span><input type="text" name="u25-b2"></div>
+      </div>
+      <div class="ufo">
+        <div style="text-align:center;"><span class="num">16</span></div>
+        <div class="pair"><input type="text" name="u16-a1"><span class="times">×</span><input type="text" name="u16-b1"></div>
+        <div class="pair"><input type="text" name="u16-a2"><span class="times">×</span><input type="text" name="u16-b2"></div>
+        <div class="pair"><input type="text" name="u16-a3"><span class="times">×</span><input type="text" name="u16-b3"></div>
+      </div>
+      <div class="ufo">
+        <div style="text-align:center;"><span class="num">12</span></div>
+        <div class="pair"><input type="text" name="u12-a1"><span class="times">×</span><input type="text" name="u12-b1"></div>
+        <div class="pair"><input type="text" name="u12-a2"><span class="times">×</span><input type="text" name="u12-b2"></div>
+        <div class="pair"><input type="text" name="u12-a3"><span class="times">×</span><input type="text" name="u12-b3"></div>
+      </div>
+      <div class="ufo">
+        <div style="text-align:center;"><span class="num">18</span></div>
+        <div class="pair"><input type="text" name="u18-a1"><span class="times">×</span><input type="text" name="u18-b1"></div>
+        <div class="pair"><input type="text" name="u18-a2"><span class="times">×</span><input type="text" name="u18-b2"></div>
+        <div class="pair"><input type="text" name="u18-a3"><span class="times">×</span><input type="text" name="u18-b3"></div>
+      </div>
+      <div class="ufo">
+        <div style="text-align:center;"><span class="num">24</span></div>
+        <div class="pair"><input type="text" name="u24-a1"><span class="times">×</span><input type="text" name="u24-b1"></div>
+        <div class="pair"><input type="text" name="u24-a2"><span class="times">×</span><input type="text" name="u24-b2"></div>
+        <div class="pair"><input type="text" name="u24-a3"><span class="times">×</span><input type="text" name="u24-b3"></div>
+        <div class="pair"><input type="text" name="u24-a4"><span class="times">×</span><input type="text" name="u24-b4"></div>
+      </div>
+      <div class="ufo">
+        <div style="text-align:center;"><span class="num">40</span></div>
+        <div class="pair"><input type="text" name="u40-a1"><span class="times">×</span><input type="text" name="u40-b1"></div>
+        <div class="pair"><input type="text" name="u40-a2"><span class="times">×</span><input type="text" name="u40-b2"></div>
+        <div class="pair"><input type="text" name="u40-a3"><span class="times">×</span><input type="text" name="u40-b3"></div>
+        <div class="pair"><input type="text" name="u40-a4"><span class="times">×</span><input type="text" name="u40-b4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: Factor or Not? -->
+  <section class="section s2">
+    <span class="section-tag">Part 2 — Factor or Not?</span>
+    <h2>Circle the number that does NOT belong, and explain why.</h2>
+
+    <table class="factor-tbl">
+      <thead>
+        <tr><th>Product</th><th>Factor list</th><th>Which number does not belong?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="product">12</td>
+          <td class="list">1, 2, 3, 4, 6, 8, 12</td>
+          <td>The number <input class="inline-input" type="text" name="f12-num" value="8"> does not belong because
+            <textarea class="explain" name="f12-why">it is not a factor of 12 and you cannot multiply any whole number by 8 to get 12.</textarea>
+          </td>
+        </tr>
+        <tr>
+          <td class="product">15</td>
+          <td class="list">1, 3, 5, 7, 15</td>
+          <td>The number <input class="inline-input" type="text" name="f15-num" placeholder="?"> does not belong because
+            <textarea class="explain" name="f15-why" placeholder="Explain why..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td class="product">24</td>
+          <td class="list">1, 2, 3, 4, 6, 8, 10, 12, 24</td>
+          <td>The number <input class="inline-input" type="text" name="f24-num" placeholder="?"> does not belong because
+            <textarea class="explain" name="f24-why" placeholder="Explain why..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td class="product">36</td>
+          <td class="list">1, 2, 3, 4, 6, 9, 12, 18, 20, 36</td>
+          <td>The number <input class="inline-input" type="text" name="f36-num" placeholder="?"> does not belong because
+            <textarea class="explain" name="f36-why" placeholder="Explain why..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td class="product">45</td>
+          <td class="list">1, 3, 5, 6, 9, 15, 45</td>
+          <td>The number <input class="inline-input" type="text" name="f45-num" placeholder="?"> does not belong because
+            <textarea class="explain" name="f45-why" placeholder="Explain why..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td class="product">28</td>
+          <td class="list">1, 2, 4, 8, 7, 14, 28</td>
+          <td>The number <input class="inline-input" type="text" name="f28-num" placeholder="?"> does not belong because
+            <textarea class="explain" name="f28-why" placeholder="Explain why..."></textarea>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PART 3: Mammoth Multiplication -->
+  <section class="section s3">
+    <span class="section-tag">Part 3 — Mammoth Multiplication</span>
+    <h2>No monkeying around — solve each one.</h2>
+
+    <div class="grid-4">
+      <div class="prob"><div class="stack">72<br><span class="op">× &nbsp;3</span></div><div class="ans-box"><input type="text" name="m-72x3"></div></div>
+      <div class="prob"><div class="stack">43<br><span class="op">× &nbsp;6</span></div><div class="ans-box"><input type="text" name="m-43x6"></div></div>
+      <div class="prob"><div class="stack">28<br><span class="op">× &nbsp;2</span></div><div class="ans-box"><input type="text" name="m-28x2"></div></div>
+      <div class="prob"><div class="stack">32<br><span class="op">× &nbsp;8</span></div><div class="ans-box"><input type="text" name="m-32x8"></div></div>
+
+      <div class="prob"><div class="stack">55<br><span class="op">× &nbsp;4</span></div><div class="ans-box"><input type="text" name="m-55x4"></div></div>
+      <div class="prob"><div class="stack">19<br><span class="op">× &nbsp;9</span></div><div class="ans-box"><input type="text" name="m-19x9"></div></div>
+      <div class="prob"><div class="stack">63<br><span class="op">× &nbsp;7</span></div><div class="ans-box"><input type="text" name="m-63x7"></div></div>
+      <div class="prob"><div class="stack">78<br><span class="op">× &nbsp;5</span></div><div class="ans-box"><input type="text" name="m-78x5"></div></div>
+
+      <div class="prob"><div class="stack">49<br><span class="op">× &nbsp;6</span></div><div class="ans-box"><input type="text" name="m-49x6"></div></div>
+      <div class="prob"><div class="stack">82<br><span class="op">× &nbsp;3</span></div><div class="ans-box"><input type="text" name="m-82x3"></div></div>
+      <div class="prob"><div class="stack">57<br><span class="op">× &nbsp;8</span></div><div class="ans-box"><input type="text" name="m-57x8"></div></div>
+      <div class="prob"><div class="stack">15<br><span class="op">× &nbsp;4</span></div><div class="ans-box"><input type="text" name="m-15x4"></div></div>
+
+      <div class="prob"><div class="stack">36<br><span class="op">× &nbsp;7</span></div><div class="ans-box"><input type="text" name="m-36x7"></div></div>
+      <div class="prob"><div class="stack">67<br><span class="op">× &nbsp;2</span></div><div class="ans-box"><input type="text" name="m-67x2"></div></div>
+      <div class="prob"><div class="stack">22<br><span class="op">× &nbsp;9</span></div><div class="ans-box"><input type="text" name="m-22x9"></div></div>
+      <div class="prob"><div class="stack">89<br><span class="op">× &nbsp;5</span></div><div class="ans-box"><input type="text" name="m-89x5"></div></div>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <a class="btn ghost" href="../index.html">🏠 Back to Math</a>
+  </div>
+
+<script>
+(function () {
+  const sheetId = document.body.dataset.sheet || 'default';
+  const storageKey = 'sheenaz-math-' + sheetId;
+  function fields() {
+    return document.querySelectorAll('input[type=text], textarea');
+  }
+  function save() {
+    const data = {};
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      data[key] = el.value;
+    });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      setStatus('Saved ✓');
+    } catch (e) { setStatus('Could not save: ' + e.message); }
+  }
+  function load() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { data = {}; }
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (data[key] !== undefined) el.value = data[key];
+    });
+  }
+  function clearAll() {
+    if (!confirm('Erase all your answers on this page?')) return;
+    localStorage.removeItem(storageKey);
+    fields().forEach(el => { el.value = ''; });
+    setStatus('Cleared.');
+  }
+  function setStatus(msg) {
+    const s = document.getElementById('status');
+    if (!s) return;
+    s.textContent = msg;
+    clearTimeout(setStatus._t);
+    setStatus._t = setTimeout(() => { s.textContent = ''; }, 2500);
+  }
+  let autosaveTimer;
+  document.addEventListener('input', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    load();
+    document.getElementById('saveBtn').addEventListener('click', save);
+    document.getElementById('clearBtn').addEventListener('click', clearAll);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  });
+})();
+</script>
+</body>
+</html>

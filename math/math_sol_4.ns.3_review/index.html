@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math SOL 4.NS.3 Review — Fractions</title>
+<style>
+  :root {
+    --bg: #fdfcf7;
+    --ink: #2b2d42;
+    --muted: #6c7281;
+    --accent: #ff4d94;
+    --accent-2: #4dc3ff;
+    --accent-3: #ffb347;
+    --accent-4: #7ad67a;
+    --accent-5: #b084ff;
+    --accent-6: #ff6f6f;
+    --card: #ffffff;
+    --border: #e3e1d7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 12px 16px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; margin-bottom: 10px;
+    background: var(--card); border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .topbar h1 {
+    margin: 0; font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .topbar .spacer { flex: 1; }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; border: none;
+    font: inherit; font-weight: bold; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255,77,148,0.35);
+  }
+  .btn.secondary { background: var(--accent-2); box-shadow: 0 2px 6px rgba(77,195,255,0.35); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--border); box-shadow: none; }
+  .btn.small { padding: 5px 10px; font-size: 0.85rem; }
+  .btn + .btn { margin-left: 4px; }
+  .btn:hover { filter: brightness(1.06); }
+
+  .reference {
+    background: var(--card); border-radius: 14px; padding: 10px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08); margin-bottom: 14px;
+  }
+  .reference summary {
+    cursor: pointer; font-weight: bold; color: var(--accent);
+    padding: 4px 6px; list-style: none;
+  }
+  .reference summary::-webkit-details-marker { display: none; }
+  .reference summary::before { content: "📄 "; }
+  .reference .scans {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px; margin-top: 10px;
+  }
+  .reference img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); }
+
+  .set-tabs {
+    display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .set-tabs .tab {
+    flex: 1; min-width: 120px;
+    padding: 10px 14px; border-radius: 12px;
+    background: var(--card); color: var(--ink);
+    border: 2px solid var(--border); cursor: pointer;
+    font: inherit; font-weight: bold; font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(43,45,66,0.05);
+  }
+  .set-tabs .tab.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+  .section {
+    background: var(--card); border-radius: 14px; padding: 16px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    margin-bottom: 16px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1px; padding: 4px 12px;
+    border-radius: 999px; font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .section.s2 .section-tag { background: var(--accent-2); }
+  .section.s3 .section-tag { background: var(--accent-3); color: #2b2d42; }
+  .section.s4 .section-tag { background: var(--accent-4); color: #0e3b1c; }
+  .section.s5 .section-tag { background: var(--accent-5); }
+  .section.s6 .section-tag { background: var(--accent-6); }
+  .section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+  .problem {
+    border: 2px solid var(--border); border-radius: 10px;
+    padding: 12px; background: #fffdf3;
+  }
+  .problem .q { margin: 0 0 8px; font-size: 0.95rem; }
+  .problem .q b { color: var(--ink); }
+  .fracs {
+    display: inline-flex; gap: 8px; flex-wrap: wrap;
+    margin: 6px 0; font-family: 'Times New Roman', serif;
+  }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    padding: 4px 10px; background: #fff; border: 2px solid var(--ink);
+    border-radius: 6px; min-width: 2.2em;
+    font-size: 1rem; line-height: 1.1;
+  }
+  .frac .n { border-bottom: 2px solid var(--ink); padding: 0 6px; }
+  .frac .d { padding: 2px 6px; }
+  .mixed { display: inline-flex; align-items: center; gap: 3px; font-family: 'Times New Roman', serif; font-size: 1rem; }
+
+  input[type=text].ans {
+    width: 100%; padding: 6px 8px;
+    border: 2px solid var(--accent-2); border-radius: 8px;
+    background: #fff; font: inherit; font-size: 1rem;
+    color: var(--ink); outline: none;
+  }
+  input[type=text].ans.short { width: 5em; }
+  input[type=text].ans:focus { background: #fff4e0; }
+  textarea.work {
+    width: 100%; min-height: 70px; padding: 8px 10px;
+    border: 2px solid var(--accent-2); border-radius: 8px;
+    background: #f5fbff; font: inherit; font-size: 0.95rem; color: var(--ink);
+    resize: vertical;
+  }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .row label { font-size: 0.85rem; color: var(--muted); min-width: 5em; }
+
+  .chip-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0;
+  }
+  .chip-row label {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px;
+    background: #fff; border: 2px solid var(--border);
+    cursor: pointer; font-size: 0.9rem;
+  }
+  .chip-row input[type=checkbox] { accent-color: var(--accent); }
+
+  .benchmark-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .benchmark-row .bm-label { min-width: 5em; font-size: 0.85rem; color: var(--muted); }
+
+  .order-boxes { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
+  .order-boxes input {
+    width: 3.2em; padding: 4px 6px; text-align: center;
+    border: 2px solid var(--accent-2); border-radius: 6px;
+    background: #fff; font: inherit; font-size: 1rem;
+    color: var(--ink); outline: none;
+  }
+  .order-boxes input:focus { background: #fff4e0; }
+
+  .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; padding-top: 12px; border-top: 2px dashed var(--border); }
+  .status { color: var(--muted); font-size: 0.9rem; margin-left: 8px; }
+
+  .page-set { display: none; }
+  .page-set.active { display: block; }
+</style>
+</head>
+<body data-sheet="math-sol-4-ns-3-review">
+  <div class="topbar">
+    <a class="btn ghost small" href="../index.html">🏠 Math</a>
+    <h1>Math SOL 4.NS.3 Review — Fractions</h1>
+    <span class="spacer"></span>
+    <button class="btn secondary small" id="saveBtn">💾 Save</button>
+    <button class="btn ghost small" id="clearBtn">🧽 Clear</button>
+    <button class="btn ghost small" id="printBtn">🖨 Print</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <section class="reference">
+    <details>
+      <summary>Show the original worksheet pages</summary>
+      <div class="scans">
+        <img src="1.jpeg" alt="Set A — page 1"><img src="2.jpeg" alt="Set A — page 2">
+        <img src="3.jpeg" alt="Set A — page 3"><img src="4.jpeg" alt="Set A — page 4">
+        <img src="5.jpeg" alt="Set B — page 1"><img src="6.jpeg" alt="Set B — page 2">
+        <img src="7.jpeg" alt="Set B — page 3"><img src="8.jpeg" alt="Set B — page 4">
+      </div>
+    </details>
+  </section>
+
+  <div class="set-tabs" role="tablist">
+    <button class="tab active" data-set="a">📘 Set A (pages 1–4)</button>
+    <button class="tab" data-set="b">📗 Set B (pages 5–8)</button>
+  </div>
+
+  <!-- =========================================================
+       SET A
+       ========================================================= -->
+  <div class="page-set active" data-set="a">
+
+    <!-- SET A PAGE 1 -->
+    <section class="section s1">
+      <span class="section-tag">A1 — Ordering fractions &amp; benchmarks</span>
+      <h2>Put the fractions in order and use benchmark fractions.</h2>
+
+      <div class="grid-2">
+        <div class="problem">
+          <div class="q"><b>Order from greatest to least:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">3</span><span class="d">6</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">4</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="a1-ord1-1"><span>&gt;</span>
+            <input type="text" name="a1-ord1-2"><span>&gt;</span>
+            <input type="text" name="a1-ord1-3">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Order from least to greatest:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">6</span><span class="d">10</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">10</span></span>
+              <span class="frac"><span class="n">5</span><span class="d">10</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="a1-ord2-1"><span>&lt;</span>
+            <input type="text" name="a1-ord2-2"><span>&lt;</span>
+            <input type="text" name="a1-ord2-3">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Order from greatest to least:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">5</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">1</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">9</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">8</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="a1-ord3-1"><span>&gt;</span>
+            <input type="text" name="a1-ord3-2"><span>&gt;</span>
+            <input type="text" name="a1-ord3-3"><span>&gt;</span>
+            <input type="text" name="a1-ord3-4">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Order from least to greatest:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">4</span><span class="d">5</span></span>
+              <span class="frac"><span class="n">4</span><span class="d">7</span></span>
+              <span class="frac"><span class="n">4</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">4</span><span class="d">12</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="a1-ord4-1"><span>&lt;</span>
+            <input type="text" name="a1-ord4-2"><span>&lt;</span>
+            <input type="text" name="a1-ord4-3"><span>&lt;</span>
+            <input type="text" name="a1-ord4-4">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Benchmarks (0, ½, 1):</b> sort these fractions —
+            <span class="fracs">
+              <span class="frac"><span class="n">3</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">5</span><span class="d">6</span></span>
+              <span class="frac"><span class="n">1</span><span class="d">10</span></span>
+            </span>
+          </div>
+          <div class="benchmark-row"><span class="bm-label">close to 0:</span><input class="ans short" type="text" name="a1-bm1-0"></div>
+          <div class="benchmark-row"><span class="bm-label">close to ½:</span><input class="ans short" type="text" name="a1-bm1-half"></div>
+          <div class="benchmark-row"><span class="bm-label">close to 1:</span><input class="ans short" type="text" name="a1-bm1-1"></div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Benchmarks (0, ½, 1):</b> sort these fractions —
+            <span class="fracs">
+              <span class="frac"><span class="n">5</span><span class="d">4</span></span>
+              <span class="frac"><span class="n">2</span><span class="d">12</span></span>
+              <span class="frac"><span class="n">4</span><span class="d">7</span></span>
+            </span>
+          </div>
+          <div class="benchmark-row"><span class="bm-label">close to 0:</span><input class="ans short" type="text" name="a1-bm2-0"></div>
+          <div class="benchmark-row"><span class="bm-label">close to ½:</span><input class="ans short" type="text" name="a1-bm2-half"></div>
+          <div class="benchmark-row"><span class="bm-label">close to 1:</span><input class="ans short" type="text" name="a1-bm2-1"></div>
+        </div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>Put each fraction on the number line (0 → 2 → 3 → 4):</b>
+          <span class="fracs">
+            <span class="mixed">1<span class="frac"><span class="n">1</span><span class="d">2</span></span></span>
+            <span class="frac"><span class="n">1</span><span class="d">4</span></span>
+            <span class="frac"><span class="n">7</span><span class="d">8</span></span>
+            <span class="frac"><span class="n">5</span><span class="d">2</span></span>
+          </span>
+        </div>
+        <label>Describe where each one sits:</label>
+        <textarea class="work" name="a1-numline"></textarea>
+      </div>
+    </section>
+
+    <!-- SET A PAGE 2 -->
+    <section class="section s2">
+      <span class="section-tag">A2 — Compare with &gt;, &lt;, =</span>
+      <h2>Compare the fractions and sort by benchmarks.</h2>
+
+      <div class="grid-4">
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 4/8 __ 6/8</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a2-c1" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="a2-c1" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="a2-c1" value="="> =</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 6/8 __ 3/4</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a2-c2" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="a2-c2" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="a2-c2" value="="> =</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 3/5 __ 2/5</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a2-c3" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="a2-c3" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="a2-c3" value="="> =</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 2/4 __ 4/6</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a2-c4" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="a2-c4" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="a2-c4" value="="> =</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Which fractions are less than ½?</b> (choose 2)</div>
+          <div class="chip-row">
+            <label><input type="checkbox" name="a2-lt" value="3/4"> 3/4</label>
+            <label><input type="checkbox" name="a2-lt" value="2/7"> 2/7</label>
+            <label><input type="checkbox" name="a2-lt" value="6/5"> 6/5</label>
+            <label><input type="checkbox" name="a2-lt" value="1/3"> 1/3</label>
+            <label><input type="checkbox" name="a2-lt" value="4/8"> 4/8</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Which fractions are greater than ½?</b> (choose 2)</div>
+          <div class="chip-row">
+            <label><input type="checkbox" name="a2-gt" value="2/9"> 2/9</label>
+            <label><input type="checkbox" name="a2-gt" value="7/8"> 7/8</label>
+            <label><input type="checkbox" name="a2-gt" value="5/12"> 5/12</label>
+            <label><input type="checkbox" name="a2-gt" value="3/6"> 3/6</label>
+            <label><input type="checkbox" name="a2-gt" value="3/2"> 3/2</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Compare:</b> 5/3 is ____ 7/8</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a2-w1" value="greater"> is greater than</label>
+            <label><input type="radio" name="a2-w1" value="less"> is less than</label>
+            <label><input type="radio" name="a2-w1" value="equal"> is equal to</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Compare:</b> 2/9 is ____ 2/7</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a2-w2" value="greater"> is greater than</label>
+            <label><input type="radio" name="a2-w2" value="less"> is less than</label>
+            <label><input type="radio" name="a2-w2" value="equal"> is equal to</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Ribbon lengths (inches):</b> Red 2⅔, Blue 2 4/8, Green 1 8/9, Pink 2¼.</div>
+          <div class="row"><label>Longest:</label><input class="ans short" type="text" name="a2-ribbon-long"></div>
+          <div class="row"><label>Shortest:</label><input class="ans short" type="text" name="a2-ribbon-short"></div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Flower heights (inches):</b> Daisy 7⅛, Tulip 7¾, Rose 7½, Lily 7 11/12.</div>
+          <div class="row"><label>Tallest:</label><input class="ans short" type="text" name="a2-flower-tall"></div>
+          <div class="row"><label>Shortest:</label><input class="ans short" type="text" name="a2-flower-short"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SET A PAGE 3 -->
+    <section class="section s3">
+      <span class="section-tag">A3 — Equivalent fractions</span>
+      <h2>Find and build equivalent fractions.</h2>
+
+      <div class="grid-2">
+        <div class="problem">
+          <div class="q"><b>Are 1/3 and 2/6 equivalent?</b> (pie models)</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a3-eq1" value="yes"> yes</label>
+            <label><input type="radio" name="a3-eq1" value="no"> no</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Are these bar-model fractions equivalent?</b> (4/6 and 3/4)</div>
+          <div class="chip-row">
+            <label><input type="radio" name="a3-eq2" value="yes"> yes</label>
+            <label><input type="radio" name="a3-eq2" value="no"> no</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Shade to match:</b> 3/5 of the first model (5 squares). How many should be shaded in the second model of 10 rectangles?</div>
+          <input class="ans short" type="text" name="a3-shade1" placeholder="shade #">
+        </div>
+        <div class="problem">
+          <div class="q"><b>Shade to match:</b> 5/10 of the first model (10 circles). How many hearts should be shaded (out of 3)?</div>
+          <input class="ans short" type="text" name="a3-shade2" placeholder="shade #">
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Fill the missing number:</b>
+            <span class="fracs"><span class="frac"><span class="n">4</span><span class="d">5</span></span> = <span class="frac"><span class="n"><input class="ans short" style="width:3em;" type="text" name="a3-fill1"></span><span class="d">10</span></span></span>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Fill the missing number:</b>
+            <span class="fracs"><span class="frac"><span class="n">3</span><span class="d">9</span></span> = <span class="frac"><span class="n"><input class="ans short" style="width:3em;" type="text" name="a3-fill2"></span><span class="d">3</span></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Which fraction is equivalent to the point on the number line (between 0 and 1, at ≈ ⅓)?</b></div>
+          <div class="chip-row">
+            <label><input type="radio" name="a3-nl1" value="3/9"> 3/9</label>
+            <label><input type="radio" name="a3-nl1" value="4/8"> 4/8</label>
+            <label><input type="radio" name="a3-nl1" value="2/6"> 2/6</label>
+            <label><input type="radio" name="a3-nl1" value="2/3"> 2/3</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Which fraction is equivalent to the point on the number line (between 0 and 1, at ≈ ⅔)?</b></div>
+          <div class="chip-row">
+            <label><input type="radio" name="a3-nl2" value="2/3"> 2/3</label>
+            <label><input type="radio" name="a3-nl2" value="8/9"> 8/9</label>
+            <label><input type="radio" name="a3-nl2" value="10/12"> 10/12</label>
+            <label><input type="radio" name="a3-nl2" value="3/4"> 3/4</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SET A PAGE 4 -->
+    <section class="section s4">
+      <span class="section-tag">A4 — Division &amp; decomposing</span>
+      <h2>Share fairly, then compose and decompose fractions.</h2>
+
+      <div class="grid-2">
+        <div class="problem">
+          <div class="q"><b>Sarah's grandmother</b> splits 6 cookies equally between her 3 grandchildren. Write a division statement to figure out how many each gets.</div>
+          <input class="ans" type="text" name="a4-div-cookies" placeholder="e.g. 6 ÷ 3 = 2">
+        </div>
+        <div class="problem">
+          <div class="q"><b>Draw / describe</b> 8 people splitting 4 sandwiches.</div>
+          <textarea class="work" name="a4-draw-sandwich" placeholder="e.g. each sandwich is cut in half, each person gets 1/2..."></textarea>
+        </div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>Write three ways</b> to show "seven divided by 3."</div>
+        <div class="row"><label>Way 1:</label><input class="ans" type="text" name="a4-div3-1" placeholder="e.g. 7 ÷ 3"></div>
+        <div class="row"><label>Way 2:</label><input class="ans" type="text" name="a4-div3-2" placeholder="e.g. 7/3"></div>
+        <div class="row"><label>Way 3:</label><input class="ans" type="text" name="a4-div3-3" placeholder="e.g. 2 1/3"></div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>Which division statement shows 9 children splitting 2 pizzas?</b></div>
+        <div class="chip-row">
+          <label><input type="radio" name="a4-pizza" value="9/2"> 9 ÷ 2</label>
+          <label><input type="radio" name="a4-pizza" value="2/9"> 2 ÷ 9</label>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>What fraction is composed below?</b> 3/8 shaded + 3/8 shaded + 1/8 shaded (circles).</div>
+          <input class="ans short" type="text" name="a4-comp1" placeholder="total">
+        </div>
+        <div class="problem">
+          <div class="q"><b>Show TWO ways to decompose</b> the fraction 8/12.</div>
+          <div class="row"><label>Way 1:</label><input class="ans" type="text" name="a4-dec1" placeholder="e.g. 4/12 + 4/12"></div>
+          <div class="row"><label>Way 2:</label><input class="ans" type="text" name="a4-dec2" placeholder="e.g. 5/12 + 3/12"></div>
+        </div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>What fraction is modeled?</b> 3/10 + 4/10 + 4/10 + 2/10 = ?</div>
+        <div class="row"><label>Sum:</label><input class="ans short" type="text" name="a4-sum" placeholder="e.g. 13/10"></div>
+        <div class="row"><label>As a mixed number:</label><input class="ans short" type="text" name="a4-mixed" placeholder="e.g. 1 3/10"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Fill in the empty boxes:</b> ?/8 + ?/8 + ?/8 = 1 3/8</div>
+          <div class="row">
+            <input class="ans short" type="text" name="a4-fill1-a" placeholder="?">
+            <input class="ans short" type="text" name="a4-fill1-b" placeholder="?">
+            <input class="ans short" type="text" name="a4-fill1-c" placeholder="?">
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Fill in the empty boxes:</b> ?/4 + ?/4 + ?/4 = 3¼</div>
+          <div class="row">
+            <input class="ans short" type="text" name="a4-fill2-a" placeholder="?">
+            <input class="ans short" type="text" name="a4-fill2-b" placeholder="?">
+            <input class="ans short" type="text" name="a4-fill2-c" placeholder="?">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =========================================================
+       SET B
+       ========================================================= -->
+  <div class="page-set" data-set="b">
+
+    <!-- SET B PAGE 5 -->
+    <section class="section s1">
+      <span class="section-tag">B1 — Ordering fractions &amp; benchmarks</span>
+      <h2>Put the fractions in order and use benchmark fractions.</h2>
+
+      <div class="grid-2">
+        <div class="problem">
+          <div class="q"><b>Order from greatest to least:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">5</span><span class="d">10</span></span>
+              <span class="frac"><span class="n">5</span><span class="d">6</span></span>
+              <span class="frac"><span class="n">5</span><span class="d">12</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="b1-ord1-1"><span>&gt;</span>
+            <input type="text" name="b1-ord1-2"><span>&gt;</span>
+            <input type="text" name="b1-ord1-3">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Order from least to greatest:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">7</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">2</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">5</span><span class="d">8</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="b1-ord2-1"><span>&lt;</span>
+            <input type="text" name="b1-ord2-2"><span>&lt;</span>
+            <input type="text" name="b1-ord2-3">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Order from greatest to least:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">4</span><span class="d">9</span></span>
+              <span class="frac"><span class="n">5</span><span class="d">9</span></span>
+              <span class="frac"><span class="n">8</span><span class="d">9</span></span>
+              <span class="frac"><span class="n">10</span><span class="d">9</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="b1-ord3-1"><span>&gt;</span>
+            <input type="text" name="b1-ord3-2"><span>&gt;</span>
+            <input type="text" name="b1-ord3-3"><span>&gt;</span>
+            <input type="text" name="b1-ord3-4">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Order from least to greatest:</b>
+            <span class="fracs">
+              <span class="frac"><span class="n">3</span><span class="d">6</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">4</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">10</span></span>
+            </span>
+          </div>
+          <div class="order-boxes">
+            <input type="text" name="b1-ord4-1"><span>&lt;</span>
+            <input type="text" name="b1-ord4-2"><span>&lt;</span>
+            <input type="text" name="b1-ord4-3"><span>&lt;</span>
+            <input type="text" name="b1-ord4-4">
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Benchmarks (0, ½, 1):</b> sort these fractions —
+            <span class="fracs">
+              <span class="frac"><span class="n">11</span><span class="d">12</span></span>
+              <span class="frac"><span class="n">1</span><span class="d">9</span></span>
+              <span class="frac"><span class="n">3</span><span class="d">7</span></span>
+            </span>
+          </div>
+          <div class="benchmark-row"><span class="bm-label">close to 0:</span><input class="ans short" type="text" name="b1-bm1-0"></div>
+          <div class="benchmark-row"><span class="bm-label">close to ½:</span><input class="ans short" type="text" name="b1-bm1-half"></div>
+          <div class="benchmark-row"><span class="bm-label">close to 1:</span><input class="ans short" type="text" name="b1-bm1-1"></div>
+        </div>
+
+        <div class="problem">
+          <div class="q"><b>Benchmarks (0, ½, 1):</b> sort these fractions —
+            <span class="fracs">
+              <span class="frac"><span class="n">9</span><span class="d">8</span></span>
+              <span class="frac"><span class="n">5</span><span class="d">11</span></span>
+              <span class="frac"><span class="n">1</span><span class="d">6</span></span>
+            </span>
+          </div>
+          <div class="benchmark-row"><span class="bm-label">close to 0:</span><input class="ans short" type="text" name="b1-bm2-0"></div>
+          <div class="benchmark-row"><span class="bm-label">close to ½:</span><input class="ans short" type="text" name="b1-bm2-half"></div>
+          <div class="benchmark-row"><span class="bm-label">close to 1:</span><input class="ans short" type="text" name="b1-bm2-1"></div>
+        </div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>Put each fraction on the number line:</b>
+          <span class="fracs">
+            <span class="mixed">2<span class="frac"><span class="n">1</span><span class="d">8</span></span></span>
+            <span class="frac"><span class="n">2</span><span class="d">10</span></span>
+          </span>
+        </div>
+        <label>Describe where each one sits:</label>
+        <textarea class="work" name="b1-numline"></textarea>
+      </div>
+    </section>
+
+    <!-- SET B PAGE 6 -->
+    <section class="section s2">
+      <span class="section-tag">B2 — Compare with &gt;, &lt;, =</span>
+      <h2>Compare the fractions and sort by benchmarks.</h2>
+
+      <div class="grid-4">
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 5/8 __ 3/8</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b2-c1" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="b2-c1" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="b2-c1" value="="> =</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 3/6 __ 4/6</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b2-c2" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="b2-c2" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="b2-c2" value="="> =</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 2/3 __ 4/10</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b2-c3" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="b2-c3" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="b2-c3" value="="> =</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Pie model:</b> 3/6 __ 3/4</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b2-c4" value="&gt;"> &gt;</label>
+            <label><input type="radio" name="b2-c4" value="&lt;"> &lt;</label>
+            <label><input type="radio" name="b2-c4" value="="> =</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Which fractions are less than ½?</b> (choose 2)</div>
+          <div class="chip-row">
+            <label><input type="checkbox" name="b2-lt" value="5/6"> 5/6</label>
+            <label><input type="checkbox" name="b2-lt" value="3/7"> 3/7</label>
+            <label><input type="checkbox" name="b2-lt" value="3/5"> 3/5</label>
+            <label><input type="checkbox" name="b2-lt" value="9/3"> 9/3</label>
+            <label><input type="checkbox" name="b2-lt" value="2/8"> 2/8</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Which fractions are greater than ½?</b> (choose 2)</div>
+          <div class="chip-row">
+            <label><input type="checkbox" name="b2-gt" value="1/4"> 1/4</label>
+            <label><input type="checkbox" name="b2-gt" value="6/7"> 6/7</label>
+            <label><input type="checkbox" name="b2-gt" value="6/12"> 6/12</label>
+            <label><input type="checkbox" name="b2-gt" value="4/9"> 4/9</label>
+            <label><input type="checkbox" name="b2-gt" value="4/3"> 4/3</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Compare:</b> 6/4 is ____ 5/6</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b2-w1" value="greater"> is greater than</label>
+            <label><input type="radio" name="b2-w1" value="less"> is less than</label>
+            <label><input type="radio" name="b2-w1" value="equal"> is equal to</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Compare:</b> 3/7 is ____ 5/8</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b2-w2" value="greater"> is greater than</label>
+            <label><input type="radio" name="b2-w2" value="less"> is less than</label>
+            <label><input type="radio" name="b2-w2" value="equal"> is equal to</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Horses raced (km):</b> Honey 3¾, Blaze 3 3/6, Lucky 3⅓, Star 2⅞.</div>
+          <div class="row"><label>Farthest:</label><input class="ans short" type="text" name="b2-horse-far"></div>
+          <div class="row"><label>Least:</label><input class="ans short" type="text" name="b2-horse-least"></div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Bugs Harold measured (cm):</b> Stink 1⅔, Lady 1 1/10, Beetle 1½, Fly 1⅖.</div>
+          <div class="row"><label>Longest:</label><input class="ans short" type="text" name="b2-bug-long"></div>
+          <div class="row"><label>Shortest:</label><input class="ans short" type="text" name="b2-bug-short"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SET B PAGE 7 -->
+    <section class="section s3">
+      <span class="section-tag">B3 — Equivalent fractions</span>
+      <h2>Find and build equivalent fractions.</h2>
+
+      <div class="grid-2">
+        <div class="problem">
+          <div class="q"><b>Are 8/10 and 2/4 equivalent?</b> (pie models)</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b3-eq1" value="yes"> yes</label>
+            <label><input type="radio" name="b3-eq1" value="no"> no</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Are these bar-model fractions equivalent?</b> (3/5 vs 2/5)</div>
+          <div class="chip-row">
+            <label><input type="radio" name="b3-eq2" value="yes"> yes</label>
+            <label><input type="radio" name="b3-eq2" value="no"> no</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Shade to match:</b> 1/5 of the first model. How many should be shaded in the second model of 10 rectangles?</div>
+          <input class="ans short" type="text" name="b3-shade1" placeholder="shade #">
+        </div>
+        <div class="problem">
+          <div class="q"><b>Shade to match:</b> 7/10 of the first model. How many hearts should be shaded (out of 3)?</div>
+          <input class="ans short" type="text" name="b3-shade2" placeholder="shade #">
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Fill the missing number:</b>
+            <span class="fracs"><span class="frac"><span class="n">4</span><span class="d">6</span></span> = <span class="frac"><span class="n"><input class="ans short" style="width:3em;" type="text" name="b3-fill1"></span><span class="d">12</span></span></span>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Fill the missing number:</b>
+            <span class="fracs"><span class="frac"><span class="n">6</span><span class="d">9</span></span> = <span class="frac"><span class="n"><input class="ans short" style="width:3em;" type="text" name="b3-fill2"></span><span class="d">3</span></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Which fraction is equivalent to the point on the number line (≈ ½)?</b></div>
+          <div class="chip-row">
+            <label><input type="radio" name="b3-nl1" value="5/8"> 5/8</label>
+            <label><input type="radio" name="b3-nl1" value="6/9"> 6/9</label>
+            <label><input type="radio" name="b3-nl1" value="3/4"> 3/4</label>
+            <label><input type="radio" name="b3-nl1" value="4/5"> 4/5</label>
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Which fraction is equivalent to the point on the number line (≈ ½)?</b></div>
+          <div class="chip-row">
+            <label><input type="radio" name="b3-nl2" value="4/8"> 4/8</label>
+            <label><input type="radio" name="b3-nl2" value="6/9"> 6/9</label>
+            <label><input type="radio" name="b3-nl2" value="6/10"> 6/10</label>
+            <label><input type="radio" name="b3-nl2" value="5/12"> 5/12</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SET B PAGE 8 -->
+    <section class="section s4">
+      <span class="section-tag">B4 — Division &amp; decomposing</span>
+      <h2>Share fairly, then compose and decompose fractions.</h2>
+
+      <div class="grid-2">
+        <div class="problem">
+          <div class="q"><b>A father splits 12 tokens</b> between his 4 children. Write a division statement to find how many each child gets.</div>
+          <input class="ans" type="text" name="b4-div-tokens" placeholder="e.g. 12 ÷ 4 = 3">
+        </div>
+        <div class="problem">
+          <div class="q"><b>Draw / describe</b> 10 people splitting 2 pizzas.</div>
+          <textarea class="work" name="b4-draw-pizza" placeholder="e.g. each pizza cut in 5, each person gets 1/5..."></textarea>
+        </div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>Write three ways</b> to show "three divided by 4."</div>
+        <div class="row"><label>Way 1:</label><input class="ans" type="text" name="b4-div4-1" placeholder="e.g. 3 ÷ 4"></div>
+        <div class="row"><label>Way 2:</label><input class="ans" type="text" name="b4-div4-2" placeholder="e.g. 3/4"></div>
+        <div class="row"><label>Way 3:</label><input class="ans" type="text" name="b4-div4-3" placeholder="e.g. 0.75"></div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>Which division statement shows 6 children splitting 3 pizzas?</b></div>
+        <div class="chip-row">
+          <label><input type="radio" name="b4-pizza" value="6/3"> 6 ÷ 3</label>
+          <label><input type="radio" name="b4-pizza" value="3/6"> 3 ÷ 6</label>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>What fraction is composed below?</b> 3/5 + 2/5 + 0/5 (circles).</div>
+          <input class="ans short" type="text" name="b4-comp1" placeholder="total">
+        </div>
+        <div class="problem">
+          <div class="q"><b>Show TWO ways to decompose</b> the fraction 9/10.</div>
+          <div class="row"><label>Way 1:</label><input class="ans" type="text" name="b4-dec1" placeholder="e.g. 5/10 + 4/10"></div>
+          <div class="row"><label>Way 2:</label><input class="ans" type="text" name="b4-dec2" placeholder="e.g. 6/10 + 3/10"></div>
+        </div>
+      </div>
+
+      <div class="problem" style="margin-top:12px;">
+        <div class="q"><b>What fraction is modeled?</b> 3/8 + 3/8 + 3/8 + 2/8 = ?</div>
+        <div class="row"><label>Sum:</label><input class="ans short" type="text" name="b4-sum" placeholder="e.g. 11/8"></div>
+        <div class="row"><label>As a mixed number:</label><input class="ans short" type="text" name="b4-mixed" placeholder="e.g. 1 3/8"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="problem">
+          <div class="q"><b>Fill in the empty boxes:</b> ?/9 + ?/9 + ?/9 = 1 4/9</div>
+          <div class="row">
+            <input class="ans short" type="text" name="b4-fill1-a" placeholder="?">
+            <input class="ans short" type="text" name="b4-fill1-b" placeholder="?">
+            <input class="ans short" type="text" name="b4-fill1-c" placeholder="?">
+          </div>
+        </div>
+        <div class="problem">
+          <div class="q"><b>Fill in the empty boxes:</b> ?/3 + ?/3 + ?/3 = 2⅔</div>
+          <div class="row">
+            <input class="ans short" type="text" name="b4-fill2-a" placeholder="?">
+            <input class="ans short" type="text" name="b4-fill2-b" placeholder="?">
+            <input class="ans short" type="text" name="b4-fill2-c" placeholder="?">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="footer-actions">
+    <a class="btn ghost" href="../index.html">🏠 Back to Math</a>
+  </div>
+
+<script>
+(function () {
+  const sheetId = document.body.dataset.sheet || 'default';
+  const storageKey = 'sheenaz-math-' + sheetId;
+
+  function fields() {
+    return document.querySelectorAll('input[type=text], input[type=radio], input[type=checkbox], textarea');
+  }
+  function save() {
+    const data = {};
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (el.type === 'radio') {
+        if (el.checked) data[key] = el.value;
+      } else if (el.type === 'checkbox') {
+        if (!Array.isArray(data[key])) data[key] = [];
+        if (el.checked) data[key].push(el.value);
+      } else {
+        data[key] = el.value;
+      }
+    });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      setStatus('Saved ✓');
+    } catch (e) { setStatus('Could not save: ' + e.message); }
+  }
+  function load() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { data = {}; }
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (el.type === 'radio') {
+        if (data[key] === el.value) el.checked = true;
+      } else if (el.type === 'checkbox') {
+        if (Array.isArray(data[key]) && data[key].indexOf(el.value) !== -1) el.checked = true;
+      } else if (data[key] !== undefined) {
+        el.value = data[key];
+      }
+    });
+  }
+  function clearAll() {
+    if (!confirm('Erase all your answers on this page?')) return;
+    localStorage.removeItem(storageKey);
+    fields().forEach(el => {
+      if (el.type === 'radio' || el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    setStatus('Cleared.');
+  }
+  function setStatus(msg) {
+    const s = document.getElementById('status');
+    if (!s) return;
+    s.textContent = msg;
+    clearTimeout(setStatus._t);
+    setStatus._t = setTimeout(() => { s.textContent = ''; }, 2500);
+  }
+  let autosaveTimer;
+  document.addEventListener('input', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+  document.addEventListener('change', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+
+  function setupTabs() {
+    const tabs = document.querySelectorAll('.set-tabs .tab');
+    const panes = document.querySelectorAll('.page-set');
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        const key = t.dataset.set;
+        tabs.forEach(x => x.classList.toggle('active', x === t));
+        panes.forEach(p => p.classList.toggle('active', p.dataset.set === key));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    load();
+    setupTabs();
+    document.getElementById('saveBtn').addEventListener('click', save);
+    document.getElementById('clearBtn').addEventListener('click', clearAll);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  });
+})();
+</script>
+</body>
+</html>

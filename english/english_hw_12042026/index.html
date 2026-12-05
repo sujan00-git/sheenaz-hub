@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homophone Practice — A Rainy Weekend</title>
+<style>
+  :root {
+    --bg: #fdfcf7;
+    --ink: #2b2d42;
+    --muted: #6c7281;
+    --accent: #ffb347;
+    --accent-2: #4dc3ff;
+    --accent-3: #ff4d94;
+    --accent-4: #7ad67a;
+    --card: #ffffff;
+    --border: #e3e1d7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 12px 16px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; margin-bottom: 10px;
+    background: var(--card); border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .topbar h1 {
+    margin: 0; font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .topbar .spacer { flex: 1; }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; border: none;
+    font: inherit; font-weight: bold; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255,179,71,0.35);
+  }
+  .btn.secondary { background: var(--accent-2); box-shadow: 0 2px 6px rgba(77,195,255,0.35); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--border); box-shadow: none; }
+  .btn.small { padding: 5px 10px; font-size: 0.85rem; }
+  .btn + .btn { margin-left: 4px; }
+  .btn:hover { filter: brightness(1.06); }
+
+  .reference {
+    background: var(--card); border-radius: 14px; padding: 10px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08); margin-bottom: 14px;
+  }
+  .reference summary {
+    cursor: pointer; font-weight: bold; color: var(--accent);
+    padding: 4px 6px; list-style: none;
+  }
+  .reference summary::-webkit-details-marker { display: none; }
+  .reference summary::before { content: "📄 "; }
+  .reference img {
+    width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid var(--border); margin-top: 10px;
+  }
+
+  .section {
+    background: var(--card); border-radius: 14px; padding: 16px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    margin-bottom: 16px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1px; padding: 4px 12px;
+    border-radius: 999px; font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .section.s2 .section-tag { background: var(--accent-2); }
+  .section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+  .intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+
+  ol.q-list { padding-left: 1.2rem; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  ol.q-list li { padding: 8px 10px; border: 2px solid var(--border); border-radius: 10px; background: #fffdf3; }
+  .sentence { font-size: 1rem; line-height: 1.6; }
+  .choices { display: inline-flex; gap: 6px; margin: 0 4px; }
+  .choices label {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 10px; border-radius: 999px;
+    background: #fff; border: 2px solid var(--border);
+    cursor: pointer; font-weight: bold; font-size: 0.95rem;
+  }
+  .choices input[type=radio] { accent-color: var(--accent-3); }
+  .choices input[type=radio]:checked + span { color: var(--accent-3); }
+
+  .wrong {
+    background: #fff4e0; border-radius: 6px; padding: 1px 6px;
+    font-weight: bold; color: var(--accent-3);
+  }
+  input[type=text].fix {
+    padding: 4px 8px;
+    border: 2px solid var(--accent-2); border-radius: 8px;
+    background: #fff; font: inherit; font-size: 0.95rem;
+    color: var(--ink); outline: none; width: 160px;
+  }
+  input[type=text].fix:focus { background: #f5fbff; }
+  .ans-row { margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ans-row label { font-size: 0.85rem; color: var(--muted); }
+
+  .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; padding-top: 12px; border-top: 2px dashed var(--border); }
+  .status { color: var(--muted); font-size: 0.9rem; margin-left: 8px; }
+</style>
+</head>
+<body data-sheet="english-homophones-12042026">
+  <div class="topbar">
+    <a class="btn ghost small" href="../index.html">🏠 English</a>
+    <h1>Homophone Practice — A Rainy Weekend</h1>
+    <span class="spacer"></span>
+    <button class="btn secondary small" id="saveBtn">💾 Save</button>
+    <button class="btn ghost small" id="clearBtn">🧽 Clear</button>
+    <button class="btn ghost small" id="printBtn">🖨 Print</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <section class="reference">
+    <details>
+      <summary>Show the original worksheet</summary>
+      <img src="3.jpeg" alt="Homophone practice worksheet">
+    </details>
+  </section>
+
+  <section class="section s1">
+    <span class="section-tag">Part 1 — Pick the right homophone</span>
+    <h2>Circle the correct word to complete each sentence.</h2>
+    <p class="intro">Homophones are words that sound the same but have different meanings and spellings.</p>
+
+    <ol class="q-list">
+      <li>
+        <div class="sentence">1. Mom said the
+          <span class="choices">
+            <label><input type="radio" name="q1" value="weather"><span>weather</span></label>
+            <label><input type="radio" name="q1" value="whether"><span>whether</span></label>
+          </span>
+          would be rainy all weekend.</div>
+      </li>
+      <li>
+        <div class="sentence">2. I could
+          <span class="choices">
+            <label><input type="radio" name="q2" value="hear"><span>hear</span></label>
+            <label><input type="radio" name="q2" value="here"><span>here</span></label>
+          </span>
+          the raindrops pitter-pattering on the roof.</div>
+      </li>
+      <li>
+        <div class="sentence">3. Rosie and I quickly
+          <span class="choices">
+            <label><input type="radio" name="q3" value="eight"><span>eight</span></label>
+            <label><input type="radio" name="q3" value="ate"><span>ate</span></label>
+          </span>
+          our pancakes before heading outside to play in the rain.</div>
+      </li>
+      <li>
+        <div class="sentence">4. Dad told me to
+          <span class="choices">
+            <label><input type="radio" name="q4" value="where"><span>where</span></label>
+            <label><input type="radio" name="q4" value="wear"><span>wear</span></label>
+          </span>
+          my raincoat and rain boots.</div>
+      </li>
+      <li>
+        <div class="sentence">5. We found
+          <span class="choices">
+            <label><input type="radio" name="q5" value="four"><span>four</span></label>
+            <label><input type="radio" name="q5" value="for"><span>for</span></label>
+          </span>
+          toads hopping between the puddles.</div>
+      </li>
+      <li>
+        <div class="sentence">6. My
+          <span class="choices">
+            <label><input type="radio" name="q6" value="knew"><span>knew</span></label>
+            <label><input type="radio" name="q6" value="new"><span>new</span></label>
+          </span>
+          rain boots were covered in mud after I ran through the yard.</div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section s2">
+    <span class="section-tag">Part 2 — Fix the wrong word</span>
+    <h2>Circle the incorrect homophone. Write the correct one on the line.</h2>
+
+    <ol class="q-list" start="7">
+      <li>
+        <div class="sentence">7. Vincent spent the <span class="wrong">hole</span> day inside baking cookies.</div>
+        <div class="ans-row"><label>Correct word:</label><input type="text" class="fix" name="q7" value="whole" placeholder="whole"></div>
+      </li>
+      <li>
+        <div class="sentence">8. Penny decided to <span class="wrong">right</span> a thank-you note to her grandpa.</div>
+        <div class="ans-row"><label>Correct word:</label><input type="text" class="fix" name="q8" placeholder="write"></div>
+      </li>
+      <li>
+        <div class="sentence">9. Jane and Tara sipped <span class="wrong">tee</span> while working on a puzzle.</div>
+        <div class="ans-row"><label>Correct word:</label><input type="text" class="fix" name="q9" placeholder="tea"></div>
+      </li>
+      <li>
+        <div class="sentence">10. Aaron and his brother spent the rainy day playing <span class="wrong">bored</span> games.</div>
+        <div class="ans-row"><label>Correct word:</label><input type="text" class="fix" name="q10" placeholder="board"></div>
+      </li>
+      <li>
+        <div class="sentence">11. Greg and his mom decided to <span class="wrong">sea</span> a movie at the theater.</div>
+        <div class="ans-row"><label>Correct word:</label><input type="text" class="fix" name="q11" placeholder="see"></div>
+      </li>
+      <li>
+        <div class="sentence">12. We were all happy to see the <span class="wrong">son</span> shining after the rainy weekend.</div>
+        <div class="ans-row"><label>Correct word:</label><input type="text" class="fix" name="q12" placeholder="sun"></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="footer-actions">
+    <a class="btn ghost" href="../index.html">🏠 Back to English</a>
+  </div>
+
+<script>
+(function () {
+  const sheetId = document.body.dataset.sheet || 'default';
+  const storageKey = 'sheenaz-eng-' + sheetId;
+  function fields() {
+    return document.querySelectorAll('input[type=text], input[type=radio]');
+  }
+  function save() {
+    const data = {};
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (el.type === 'radio') {
+        if (el.checked) data[key] = el.value;
+      } else {
+        data[key] = el.value;
+      }
+    });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      setStatus('Saved ✓');
+    } catch (e) { setStatus('Could not save: ' + e.message); }
+  }
+  function load() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { data = {}; }
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (el.type === 'radio') {
+        if (data[key] === el.value) el.checked = true;
+      } else if (data[key] !== undefined) {
+        el.value = data[key];
+      }
+    });
+  }
+  function clearAll() {
+    if (!confirm('Erase all your answers on this page?')) return;
+    localStorage.removeItem(storageKey);
+    fields().forEach(el => {
+      if (el.type === 'radio') el.checked = false;
+      else el.value = '';
+    });
+    setStatus('Cleared.');
+  }
+  function setStatus(msg) {
+    const s = document.getElementById('status');
+    if (!s) return;
+    s.textContent = msg;
+    clearTimeout(setStatus._t);
+    setStatus._t = setTimeout(() => { s.textContent = ''; }, 2500);
+  }
+  let autosaveTimer;
+  document.addEventListener('input', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+  document.addEventListener('change', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    load();
+    document.getElementById('saveBtn').addEventListener('click', save);
+    document.getElementById('clearBtn').addEventListener('click', clearAll);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  });
+})();
+</script>
+</body>
+</html>
