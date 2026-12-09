@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prophet Yusuf — Story &amp; Questions</title>
+<style>
+  :root {
+    --bg: #fdfcf7;
+    --ink: #2b2d42;
+    --muted: #6c7281;
+    --accent: #3fb56b;
+    --accent-2: #4dc3ff;
+    --accent-3: #ff4d94;
+    --accent-4: #7ad67a;
+    --card: #ffffff;
+    --border: #e3e1d7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 12px 16px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; margin-bottom: 10px;
+    background: var(--card); border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .topbar h1 {
+    margin: 0; font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .topbar .spacer { flex: 1; }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; border: none;
+    font: inherit; font-weight: bold; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(63,181,107,0.35);
+  }
+  .btn.secondary { background: var(--accent-2); box-shadow: 0 2px 6px rgba(77,195,255,0.35); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--border); box-shadow: none; }
+  .btn.small { padding: 5px 10px; font-size: 0.85rem; }
+  .btn + .btn { margin-left: 4px; }
+  .btn:hover { filter: brightness(1.06); }
+
+  .reference {
+    background: var(--card); border-radius: 14px; padding: 10px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08); margin-bottom: 14px;
+  }
+  .reference summary {
+    cursor: pointer; font-weight: bold; color: var(--accent);
+    padding: 4px 6px; list-style: none;
+  }
+  .reference summary::-webkit-details-marker { display: none; }
+  .reference summary::before { content: "📄 "; }
+  .reference img {
+    width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid var(--border); margin-top: 10px;
+  }
+
+  .section {
+    background: var(--card); border-radius: 14px; padding: 16px;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+    margin-bottom: 16px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1px; padding: 4px 12px;
+    border-radius: 999px; font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .section.s2 .section-tag { background: var(--accent-2); }
+  .section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+  .intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+
+  ol.q-list { padding-left: 1.2rem; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  ol.q-list li { padding: 8px 10px; border: 2px solid var(--border); border-radius: 10px; background: #fffdf3; }
+  .sentence { font-size: 1rem; line-height: 1.6; }
+  .choices { display: inline-flex; gap: 6px; margin: 0 4px; }
+  .choices label {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 10px; border-radius: 999px;
+    background: #fff; border: 2px solid var(--border);
+    cursor: pointer; font-weight: bold; font-size: 0.95rem;
+  }
+  .choices input[type=radio] { accent-color: var(--accent-3); }
+  .choices input[type=radio]:checked + span { color: var(--accent-3); }
+
+  .wrong {
+    background: #fff4e0; border-radius: 6px; padding: 1px 6px;
+    font-weight: bold; color: var(--accent-3);
+  }
+  input[type=text].fix {
+    padding: 4px 8px;
+    border: 2px solid var(--accent-2); border-radius: 8px;
+    background: #fff; font: inherit; font-size: 0.95rem;
+    color: var(--ink); outline: none; width: 160px;
+  }
+  input[type=text].fix:focus { background: #f5fbff; }
+  .ans-row { margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ans-row label { font-size: 0.85rem; color: var(--muted); }
+
+  .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; padding-top: 12px; border-top: 2px dashed var(--border); }
+  .status { color: var(--muted); font-size: 0.9rem; margin-left: 8px; }
+</style>
+<style>
+  .story p { font-size: 1.08rem; line-height: 1.75; margin: 0 0 12px; }
+  .story .name { color: #e0403a; font-weight: bold; }
+  .story .pbuh { font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 0.95em; color: var(--muted); }
+  .story .page { display: inline-block; font-size: 0.75rem; color: var(--muted); background: #eaf7ee; padding: 1px 8px; border-radius: 999px; margin-bottom: 6px; }
+  .lessons { background: #eaf7ee; border-radius: 10px; padding: 10px 14px; }
+  .lessons ul { margin: 6px 0 0; padding-left: 1.3rem; line-height: 1.7; }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .q { font-weight: bold; margin-bottom: 6px; }
+  .mc { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mc label { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #fff; border: 2px solid var(--border); cursor: pointer; }
+  .mc input[type=radio] { accent-color: var(--accent); }
+  .mc input[type=radio]:checked + span { color: var(--accent); font-weight: bold; }
+  textarea { width: 100%; min-height: 70px; padding: 8px; border: 2px solid var(--accent-2); border-radius: 8px; font: inherit; resize: vertical; }
+  .result { margin-top: 6px; font-weight: bold; font-size: 0.9rem; }
+  .result.ok { color: #2e9e57; } .result.no { color: var(--accent-3); }
+  #score { font-weight: bold; margin-left: 8px; }
+  .rq-list li { display: flex; flex-direction: column; gap: 6px; }
+  .rq-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input[type=text].rq { flex: 1; min-width: 200px; padding: 6px 10px; border: 2px solid var(--accent-2); border-radius: 8px; font: inherit; }
+  input[type=text].rq.ok { border-color: #2e9e57; background: #effaf2; }
+  input[type=text].rq.no { border-color: var(--accent-3); background: #fff3f6; }
+  .hint { font-size: 0.85rem; color: var(--muted); }
+  .round { font-size: 0.85rem; color: var(--muted); margin-left: 8px; }
+  @media print { .topbar, .reference, .footer-actions { display: none; } .section { box-shadow: none; break-inside: avoid; } }
+</style>
+</head>
+<body data-sheet="prophet-yusuf">
+  <div class="topbar">
+    <a class="btn ghost small" href="../index.html">🏠 Arabic</a>
+    <h1>Prophet Yusuf — Story &amp; Questions</h1>
+    <span class="spacer"></span>
+    <button class="btn secondary small" id="saveBtn">💾 Save</button>
+    <button class="btn ghost small" id="clearBtn">🧽 Clear</button>
+    <button class="btn ghost small" id="printBtn">🖨 Print</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <section class="reference">
+    <details>
+      <summary>Show the original book pages</summary>
+      <div class="refs">
+        <img src="yusuf-1.jpeg" alt="Story page 13">
+        <img src="yusuf-2.jpeg" alt="Story page 14">
+        <img src="yusuf-3.jpeg" alt="Story page 15">
+        <img src="yusuf-4.jpeg" alt="Story page 16">
+      </div>
+    </details>
+  </section>
+
+  <section class="section s1 story">
+    <span class="section-tag">Part 1 — Read the story</span>
+    <h2>🌙 Prophet Yusuf <span class="pbuh">(عليه السلام)</span></h2>
+    <span class="page">p. 13</span>
+    <p>Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> was clever and very handsome. He <span class="pbuh">(عليه السلام)</span> was also honest and truthful. His father was a prophet. His name was Prophet Yaqub <span class="pbuh">(عليه السلام)</span>. Prophet Yaqub <span class="pbuh">(عليه السلام)</span> had twelve sons, but he loved Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> the most.</p>
+    <p>Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> had a dream that the sun, moon and stars were bowing down to him. Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> related this dream to his father Prophet Yaqub <span class="pbuh">(عليه السلام)</span>.</p>
+    <p>Prophet Yaqub <span class="pbuh">(عليه السلام)</span> told him not to tell anyone about his dream as he knew that his brothers were jealous of <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span>. They did not like him so much and did not want any good for him.</p>
+    <span class="page">p. 14</span>
+    <p>One day, Prophet <span class="name">Yusuf’s</span> <span class="pbuh">(عليه السلام)</span> brothers decided to get rid of him. They threw him into a well. When they returned home, they lied to Prophet Yaqub <span class="pbuh">(عليه السلام)</span>. They said a wolf had killed him. Prophet Yaqub <span class="pbuh">(عليه السلام)</span> was very sad. Allah <span class="pbuh">(عزّ وجلّ)</span> saved Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span>.</p>
+    <p>A group of travellers took him out of the well. Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> travelled with them to Egypt.</p>
+    <span class="page">p. 15</span>
+    <p>After many years, Prophet <span class="name">Yusuf’s</span> <span class="pbuh">(عليه السلام)</span> brothers came to Egypt to look for food. He gave them the food they were looking for. He <span class="pbuh">(عليه السلام)</span> asked them to bring their youngest brother Binyameen with them if they wanted food again.</p>
+    <p>Prophet Yaqub <span class="pbuh">(عليه السلام)</span> had to send Binyameen with his brothers to Egypt to get more food. Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> told Binyameen to stay with him.</p>
+    <p>When his brothers returned home without Binyameen, Prophet Yaqub <span class="pbuh">(عليه السلام)</span> knew that Allah <span class="pbuh">(عزّ وجلّ)</span> is the Most Merciful and one day he will find Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span>.</p>
+    <span class="page">p. 16</span>
+    <p>Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> asked his brothers to bring his father and all his family. When they came to Egypt they all bowed to him out of respect. His dream had come true. Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> forgave his brothers for what they did to him in the past. The people of Egypt lived under Prophet <span class="name">Yusuf</span> <span class="pbuh">(عليه السلام)</span> as good Muslims.</p>
+    <div class="lessons">
+      <b>We learn from this story:</b>
+      <ul>
+        <li>We should love one another and want goodness for each other.</li>
+        <li>Allah <span class="pbuh">(عزّ وجلّ)</span> saves us when we are in trouble.</li>
+        <li>We should always be honest and truthful.</li>
+        <li>Lying is a bad habit. If we lie, one day everyone will know that we have lied.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section s2">
+    <span class="section-tag">Part 2 — Questions</span>
+    <h2>Pick the best answer.</h2>
+    <ol class="q-list" id="mcList">
+      <li data-answer="1">
+        <div class="q">Who was Prophet Yusuf's father?</div>
+        <div class="mc">
+          <label><input type="radio" name="q1" value="0"><span>Prophet Ibrahim</span></label>
+          <label><input type="radio" name="q1" value="1"><span>Prophet Yaqub</span></label>
+          <label><input type="radio" name="q1" value="2"><span>Prophet Musa</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="2">
+        <div class="q">How many sons did Prophet Yaqub have?</div>
+        <div class="mc">
+          <label><input type="radio" name="q2" value="0"><span>Two</span></label>
+          <label><input type="radio" name="q2" value="1"><span>Seven</span></label>
+          <label><input type="radio" name="q2" value="2"><span>Twelve</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="0">
+        <div class="q">In his dream, what was bowing down to Prophet Yusuf?</div>
+        <div class="mc">
+          <label><input type="radio" name="q3" value="0"><span>The sun, moon and stars</span></label>
+          <label><input type="radio" name="q3" value="1"><span>Trees and mountains</span></label>
+          <label><input type="radio" name="q3" value="2"><span>Camels and sheep</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="1">
+        <div class="q">Why did Prophet Yaqub tell Yusuf not to tell anyone about the dream?</div>
+        <div class="mc">
+          <label><input type="radio" name="q4" value="0"><span>It was a secret game</span></label>
+          <label><input type="radio" name="q4" value="1"><span>His brothers were jealous of him</span></label>
+          <label><input type="radio" name="q4" value="2"><span>Nobody would believe him</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="1">
+        <div class="q">Where did the brothers throw Prophet Yusuf?</div>
+        <div class="mc">
+          <label><input type="radio" name="q5" value="0"><span>Into a river</span></label>
+          <label><input type="radio" name="q5" value="1"><span>Into a well</span></label>
+          <label><input type="radio" name="q5" value="2"><span>Into a cave</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="2">
+        <div class="q">What lie did the brothers tell their father?</div>
+        <div class="mc">
+          <label><input type="radio" name="q6" value="0"><span>Yusuf ran away</span></label>
+          <label><input type="radio" name="q6" value="1"><span>Yusuf got lost in Egypt</span></label>
+          <label><input type="radio" name="q6" value="2"><span>A wolf had killed Yusuf</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="1">
+        <div class="q">Who took Yusuf out of the well?</div>
+        <div class="mc">
+          <label><input type="radio" name="q7" value="0"><span>His brothers</span></label>
+          <label><input type="radio" name="q7" value="1"><span>A group of travellers</span></label>
+          <label><input type="radio" name="q7" value="2"><span>His father</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="0">
+        <div class="q">Why did the brothers come to Egypt after many years?</div>
+        <div class="mc">
+          <label><input type="radio" name="q8" value="0"><span>To look for food</span></label>
+          <label><input type="radio" name="q8" value="1"><span>To find Yusuf</span></label>
+          <label><input type="radio" name="q8" value="2"><span>To go to school</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="0">
+        <div class="q">What was the name of the youngest brother?</div>
+        <div class="mc">
+          <label><input type="radio" name="q9" value="0"><span>Binyameen</span></label>
+          <label><input type="radio" name="q9" value="1"><span>Yaqub</span></label>
+          <label><input type="radio" name="q9" value="2"><span>Ibrahim</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+      <li data-answer="1">
+        <div class="q">What did Prophet Yusuf do when his family came to Egypt?</div>
+        <div class="mc">
+          <label><input type="radio" name="q10" value="0"><span>He sent them away</span></label>
+          <label><input type="radio" name="q10" value="1"><span>He forgave his brothers</span></label>
+          <label><input type="radio" name="q10" value="2"><span>He threw them in a well</span></label>
+        </div>
+        <div class="result"></div>
+      </li>
+    </ol>
+  </section>
+
+
+  <section class="section s2" id="quiz">
+    <span class="section-tag">Part 3 — Quick Quiz (type your answer)</span>
+    <h2>Type a short answer, then press Check. Want more? Press New Questions!</h2>
+    <ol class="q-list rq-list" id="rqList"></ol>
+    <div class="footer-actions">
+      <button class="btn" id="rqCheck">✅ Check</button>
+      <button class="btn secondary" id="rqNew">🎲 New Questions</button>
+      <span id="rqScore"></span><span class="round" id="rqRound"></span>
+    </div>
+  </section>
+
+  <section class="section s1">
+    <span class="section-tag">Part 4 — Think &amp; write</span>
+    <h2>Answer in your own words.</h2>
+    <ol class="q-list">
+      <li><div class="q">How did Prophet Yusuf's dream come true at the end of the story?</div><textarea name="w1"></textarea></li>
+      <li><div class="q">Was it right for the brothers to lie to their father? What do we learn about lying?</div><textarea name="w2"></textarea></li>
+      <li><div class="q">Prophet Yusuf forgave his brothers. Write about a time you forgave someone (or someone forgave you).</div><textarea name="w3"></textarea></li>
+    </ol>
+    <div class="footer-actions">
+      <button class="btn" id="checkBtn">✅ Check my answers</button>
+      <span id="score"></span>
+    </div>
+  </section>
+
+<script>
+(function () {
+  const sheetId = document.body.dataset.sheet || 'default';
+  const storageKey = 'sheenaz-arabic-' + sheetId;
+  function fields() {
+    return document.querySelectorAll('input[type=text]:not(.rq), input[type=radio], textarea');
+  }
+  function save() {
+    const data = {};
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (el.type === 'radio') {
+        if (el.checked) data[key] = el.value;
+      } else {
+        data[key] = el.value;
+      }
+    });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      setStatus('Saved ✓');
+    } catch (e) { setStatus('Could not save: ' + e.message); }
+  }
+  function load() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { data = {}; }
+    fields().forEach((el, i) => {
+      const key = el.name || ('f' + i);
+      if (el.type === 'radio') {
+        if (data[key] === el.value) el.checked = true;
+      } else if (data[key] !== undefined) {
+        el.value = data[key];
+      }
+    });
+  }
+  function clearAll() {
+    if (!confirm('Erase all your answers on this page?')) return;
+    localStorage.removeItem(storageKey);
+    fields().forEach(el => {
+      if (el.type === 'radio') el.checked = false;
+      else el.value = '';
+    });
+    setStatus('Cleared.');
+  }
+  function setStatus(msg) {
+    const s = document.getElementById('status');
+    if (!s) return;
+    s.textContent = msg;
+    clearTimeout(setStatus._t);
+    setStatus._t = setTimeout(() => { s.textContent = ''; }, 2500);
+  }
+  let autosaveTimer;
+  document.addEventListener('input', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+  document.addEventListener('change', () => {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(save, 300);
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    load();
+    document.getElementById('saveBtn').addEventListener('click', save);
+    document.getElementById('clearBtn').addEventListener('click', clearAll);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  });
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('checkBtn').addEventListener('click', () => {
+    let right = 0, total = 0;
+    document.querySelectorAll('#mcList > li').forEach(li => {
+      total++;
+      const picked = li.querySelector('input:checked');
+      const res = li.querySelector('.result');
+      if (!picked) { res.className = 'result no'; res.textContent = 'Pick an answer!'; return; }
+      if (picked.value === li.dataset.answer) { right++; res.className = 'result ok'; res.textContent = '✓ Correct!'; }
+      else { res.className = 'result no'; res.textContent = '✗ Try again — look back at the story.'; }
+    });
+    document.getElementById('score').textContent = `${right} / ${total} correct` + (right === total ? ' 🌟 MashaAllah!' : '');
+  });
+});
+</script>
+<script>
+(function () {
+  // Question bank: q = question, a = accepted answers (any match counts), show = answer shown if wrong
+  const BANK = [
+    { q: "What was the name of Prophet Yusuf's father?", a: ["yaqub", "yakub", "yaqoob", "jacob"], show: "Prophet Yaqub" },
+    { q: "How many sons did Prophet Yaqub have?", a: ["12", "twelve"], show: "Twelve" },
+    { q: "Which son did Prophet Yaqub love the most?", a: ["yusuf", "yousuf", "yusef", "joseph"], show: "Yusuf" },
+    { q: "Name one thing that was bowing down to Yusuf in his dream.", a: ["sun", "moon", "star"], show: "The sun, moon or stars" },
+    { q: "Who did Yusuf tell about his dream?", a: ["father", "yaqub", "dad", "yakub"], show: "His father, Prophet Yaqub" },
+    { q: "How did Yusuf's brothers feel about him? (one word)", a: ["jealous", "jelous", "jealousy"], show: "Jealous" },
+    { q: "Where did the brothers throw Yusuf?", a: ["well"], show: "Into a well" },
+    { q: "What animal did the brothers say killed Yusuf?", a: ["wolf"], show: "A wolf" },
+    { q: "How did Prophet Yaqub feel when he heard Yusuf was gone?", a: ["sad", "upset", "unhappy", "cry"], show: "Very sad" },
+    { q: "Who saved Prophet Yusuf?", a: ["allah", "god"], show: "Allah" },
+    { q: "Who took Yusuf out of the well?", a: ["traveller", "traveler"], show: "A group of travellers" },
+    { q: "To which country did Yusuf travel?", a: ["egypt"], show: "Egypt" },
+    { q: "Why did the brothers come to Egypt after many years?", a: ["food"], show: "To look for food" },
+    { q: "What was the name of the youngest brother?", a: ["binyameen", "binyamin", "benjamin", "binyamen"], show: "Binyameen" },
+    { q: "Who did Yusuf ask the brothers to bring next time?", a: ["binyameen", "binyamin", "benjamin", "youngest", "binyamen"], show: "Their youngest brother, Binyameen" },
+    { q: "Who did Yusuf tell to stay with him in Egypt?", a: ["binyameen", "binyamin", "benjamin", "binyamen"], show: "Binyameen" },
+    { q: "Prophet Yaqub knew Allah is the Most ____.", a: ["merciful"], show: "Merciful" },
+    { q: "Who came to Egypt at the end of the story?", a: ["family", "father", "yaqub", "brothers", "parents"], show: "His father and all his family" },
+    { q: "Why did the family bow to Yusuf?", a: ["respect"], show: "Out of respect" },
+    { q: "What came true at the end of the story?", a: ["dream"], show: "His dream" },
+    { q: "What did Yusuf do about what his brothers did to him?", a: ["forgave", "forgive", "forgiven"], show: "He forgave them" },
+    { q: "Name one good quality Prophet Yusuf had.", a: ["clever", "handsome", "honest", "truthful", "smart", "kind", "forgiving"], show: "Clever, handsome, honest or truthful" },
+    { q: "The story teaches: we should always be honest and ____.", a: ["truthful", "true"], show: "Truthful" },
+    { q: "Lying is a bad ____.", a: ["habit"], show: "Habit" },
+    { q: "Who saves us when we are in trouble?", a: ["allah", "god"], show: "Allah" },
+  ];
+  const KEY = 'sheenaz-arabic-yusuf-quiz';
+  const N = 5;
+  let state;
+
+  const norm = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const isRight = (input, q) => { const t = norm(input); return t && q.a.some(a => t.includes(a)); };
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+    return arr;
+  }
+  // Deal from a shuffled deck so questions don't repeat until all have been used
+  function deal() {
+    if (!state.deck || state.deck.length < N) {
+      const fresh = shuffle(BANK.map((_, i) => i).filter(i => !(state.ids || []).includes(i) && !(state.deck || []).includes(i)));
+      state.deck = (state.deck || []).concat(fresh);
+    }
+    state.ids = state.deck.splice(0, N);
+    state.answers = Array(N).fill('');
+    state.round = (state.round || 0) + 1;
+    persist();
+  }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function render() {
+    const list = document.getElementById('rqList');
+    list.innerHTML = '';
+    state.ids.forEach((id, k) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<div class="q"></div>
+        <div class="rq-row"><input type="text" class="rq" autocomplete="off" placeholder="Type your answer…"></div>
+        <div class="result"></div>`;
+      li.querySelector('.q').textContent = BANK[id].q;
+      const inp = li.querySelector('input');
+      inp.value = state.answers[k] || '';
+      inp.addEventListener('input', () => { state.answers[k] = inp.value; inp.className = 'rq'; li.querySelector('.result').textContent = ''; persist(); });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+      list.appendChild(li);
+    });
+    document.getElementById('rqScore').textContent = '';
+    document.getElementById('rqRound').textContent = `Round ${state.round}`;
+  }
+
+  function check() {
+    let right = 0;
+    document.querySelectorAll('#rqList > li').forEach((li, k) => {
+      const q = BANK[state.ids[k]];
+      const inp = li.querySelector('input');
+      const res = li.querySelector('.result');
+      if (!norm(inp.value)) { inp.className = 'rq no'; res.className = 'result no'; res.textContent = 'Type an answer first!'; return; }
+      if (isRight(inp.value, q)) { right++; inp.className = 'rq ok'; res.className = 'result ok'; res.textContent = '✓ Correct!'; }
+      else { inp.className = 'rq no'; res.className = 'result no'; res.textContent = `✗ Not quite. Answer: ${q.show}`; }
+    });
+    document.getElementById('rqScore').textContent = `${right} / ${N} correct` + (right === N ? ' 🌟 MashaAllah!' : '');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { state = {}; }
+    if (!Array.isArray(state.ids) || state.ids.length !== N || state.ids.some(i => !BANK[i])) { state = {}; deal(); }
+    render();
+    document.getElementById('rqCheck').addEventListener('click', check);
+    document.getElementById('rqNew').addEventListener('click', () => { deal(); render(); document.querySelector('#rqList input').focus(); });
+  });
+})();
+</script>
+</body>
+</html>
